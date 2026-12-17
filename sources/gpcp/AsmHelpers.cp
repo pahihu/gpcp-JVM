@@ -360,7 +360,9 @@ ASSERT( xtn.signature # NIL );
           rslt := ASM.Opcodes.INTEGER;
       | Ty.sReaN :
           rslt := ASM.Opcodes.FLOAT;
-      | Ty.anyRec .. Ty.sStrN :
+      | Ty.anyRec, Ty.anyPtr :
+          rslt := MKSTR( type.xName^ );
+      | Ty.strN, Ty.sStrN :
           rslt := ASM.Opcodes.TOP; 
       | Ty.lIntN :
           rslt := ASM.Opcodes.LONG;

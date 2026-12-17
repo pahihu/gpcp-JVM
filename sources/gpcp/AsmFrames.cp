@@ -362,7 +362,9 @@ MODULE AsmFrames;
           elem.dclTp := ASM.Opcodes.INTEGER;
       | Ty.sReaN :
           elem.dclTp := ASM.Opcodes.FLOAT;
-      | Ty.anyRec .. Ty.sStrN :
+      | Ty.anyRec, Ty.anyPtr :
+          elem.dclTp := MKSTR( type.xName^ );
+      | Ty.strN, Ty.sStrN :
           elem.dclTp := ASM.Opcodes.TOP;  (* ???? *)
       | Ty.lIntN :
           elem.dclTp := ASM.Opcodes.LONG; twoE := TRUE; 
@@ -898,7 +900,9 @@ MODULE AsmFrames;
           newFE.dclTp := ASM.Opcodes.INTEGER;
       | Ty.sReaN :
           newFE.dclTp := ASM.Opcodes.FLOAT;
-      | Ty.anyRec .. Ty.sStrN :
+      | Ty.anyRec, Ty.anyPtr :
+          newFE.dclTp := MKSTR( type.xName^ );
+      | Ty.strN, Ty.sStrN :
           newFE.dclTp := ASM.Opcodes.TOP;  (* ???? *)
       | Ty.lIntN :
           newFE.dclTp := ASM.Opcodes.LONG; need2 := TRUE;
