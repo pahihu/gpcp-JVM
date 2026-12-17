@@ -1694,7 +1694,7 @@ CSt.Message( "made mNm name " + mNm^ );
     *  Check if this is an own local
     *)
     IF scp = clr THEN
-      jf.AloadLocal( pTp.argN, xhrPtr );
+      jf.AloadLocal( pTp.argN, scp.xhrType );
     ELSE
       del := xhrCount(scp, clr);
      (*
