@@ -2343,7 +2343,7 @@ BEGIN
   boxTp[ Ty.realN ] := Ty.mkArrayOf( Blt.realTp );
   boxTp[ Ty.setN  ] := boxTp[Ty.intN];
   boxTp[ Ty.anyRec ] := NIL;
-  boxTp[ Ty.anyPtr ] := NIL;
+  boxTp[ Ty.anyPtr ] := Ty.mkArrayOf( Blt.anyPtr );
   boxTp[ Ty.strN  ] := NIL;
   boxTp[ Ty.sStrN ] := NIL;
   boxTp[ Ty.uBytN ] := Ty.mkArrayOf( Blt.uBytTp );
